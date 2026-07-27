@@ -1,0 +1,11 @@
+apiVersion: vendir.k14s.io/v1alpha1
+directories:
+- contents:
+  - git:
+      commitTitle: 'fix: use scalar Claude agent tools (#2583)...'
+      sha: 6a9f075cd97c139a5f7e84e1e3f2c9ab095adf64
+      tags:
+      - v2.0.0-252-g6a9f075c
+    path: .
+  path: vendor/ecc-agents
+kind: LockConfig

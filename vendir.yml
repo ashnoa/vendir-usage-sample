@@ -1,0 +1,22 @@
+apiVersion: vendir.k14s.io/v1alpha1
+kind: Config
+
+directories:
+- path: vendor/ecc-agents
+  contents:
+  - path: .
+    git:
+      url: https://github.com/affaan-m/ECC
+      # 再現性を厳密にしたい場合はコミット SHA を直接指定してもよい。
+      # ブランチ名のままでも vendir.lock.yml に解決済み SHA が記録される。
+      ref: main
+    # ここが「一部だけ取り込む」ための肝。
+    # リポジトリのルートからの相対パスで、同期対象を明示的に列挙する。
+    includePaths:
+    - agents/architect.md
+    - agents/planner.md
+    - agents/code-reviewer.md
+    - agents/security-reviewer.md
+    - agents/python-reviewer.md
+    # LICENSE 等の法的ファイルは includePaths に書かなくても
+    # vendir が既定で保持する（legalPaths のデフォルト動作）。

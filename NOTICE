@@ -1,0 +1,28 @@
+このリポジトリには、外部プロジェクトから vendoring（取り込み）したファイルが含まれます。
+その部分には、以下に示す各プロジェクトのライセンスが適用されます。
+
+ルートの LICENSE（MIT）が適用されるのは、このリポジトリ自身の成果物
+（vendir.yml / vendir.lock.yml / README.md / LICENSE / NOTICE）のみです。
+vendor/ 配下には適用されません。
+
+--------------------------------------------------------------------------------
+
+vendor/ecc-agents/
+
+    取り込み元 : Everything Claude Code (ECC)
+                 https://github.com/affaan-m/ECC
+    ライセンス : MIT License
+    著作権表示 : Copyright (c) 2026 Affaan Mustafa
+    ライセンス全文 : vendor/ecc-agents/LICENSE
+    取り込み範囲 : agents/ 配下のエージェント定義 5 ファイル
+                   （vendir.yml の includePaths を参照）
+    取り込み時点 : vendir.lock.yml に記録されたコミット SHA を参照
+
+    上記ファイル群は改変せずそのまま取り込んでいます。
+    MIT License の条件に従い、著作権表示および許諾表示を
+    vendor/ecc-agents/LICENSE として同梱しています。
+
+--------------------------------------------------------------------------------
+
+補足：vendor/ 配下は vendir が所有し、vendir sync のたびに再生成されます。
+この NOTICE をルートに置いているのはそのためです（vendor/ 配下に置くと消えます）。
